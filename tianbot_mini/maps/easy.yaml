@@ -1,4 +1,4 @@
-image: /home/tianbot/sim_ws/src/npurobocourse_sim/tianbot_mini/maps/easy.pgm
+image: easy.pgm
 resolution: 0.025000
 origin: [-11.400000, -13.000000, 0.000000]
 negate: 0
