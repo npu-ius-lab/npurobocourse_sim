@@ -1,0 +1,129 @@
+{
+  "source_commit": "4df299f",
+  "drone_nonvisual_sha256": "d5c1bdb3a832dc3fc53c49e0be07ef5737a9520d6ddf9106750852dac6ac5899",
+  "robot_nonvisual_sha256": "95e9e308f404198e971671123976d42a583bdc2b9feee26695f3d8935a596e10",
+  "drone_display_nonvisual_sha256": "59ae6a8bac2ec523848b9ded89841ce8fc193ccb62e2300ddf3d6c2bd1d54fb3",
+  "world_protected_nodes": {
+    "gravity": "829b684f65ef6d1f85e1e0dc5d43bbaf9d96128d5087243788b51db4cfa9cb7c",
+    "magnetic_field": "e4dfa90a1be9ed5964bb019f00f7223f9fec7fb1b2bf0ac8fc4a10d477fc72c8",
+    "atmosphere": "37274f5b20b43e184a548cd8f2d0f700cb85f98aab77e6bcd3277ba6584c654f",
+    "physics": "e5b9868815e34c28236c4a3ae1a26ccf98a3943104fd3e4953ceb8caaa84e2ef",
+    "plugin:gz-sim-physics-system": "2695794eda71cfe03af80756be224beb7306dc4d899767abfa2c8391b81789b8",
+    "plugin:gz-sim-user-commands-system": "e44d662f2294dda3c2e0288a6e55bd97a3d551dd4bc20642717c3949c7a8a975",
+    "plugin:gz-sim-scene-broadcaster-system": "22ed76d96f830588bb77eb7c7f51a3f9018c4214b10050fdd1e1f8f732ed54d8",
+    "plugin:gz-sim-sensors-system": "0f3b699f998ac31406819b3d1b57c39b199eeebeeeaa363d8a47c129a77bd6ce",
+    "plugin:gz-sim-imu-system": "43c65d581a8f979c5cc646587cd1521a97f0540489d1ff51046adc1f118e288f",
+    "model:ground_plane": "ce5028b766a9ba748730dd71f1df809e644341cadfd90a7a765ea397a2a17f75",
+    "model:arena": "cc841370dbb7eb64476d9513e86b6356448de096d672554cae4f24073d4ab56d",
+    "model:obstacle_1": "17a4a37a50a9db7c1e23f3d31527e3a9747b61540eac9e984b6dff1f0c8b2d3c",
+    "model:obstacle_2": "e73a4672a00c65af55c54f4d6fe0c27fbb97d1037608e020e24cdf45ea55d3a6",
+    "model:obstacle_3": "b126d08609d74248736bdb7a98c58ca2f7121ee15433122d1e4a23e907aef0ae",
+    "include:ring": "56b37bfb46c3ba6dc9a1d36062b5d340bb344e92b8f5b360d61d3645fbf88ad6"
+  },
+  "marker_files_sha256": {
+    "model.sdf": "54130ab7e28b02248763fca7870bee0ba666417926f688517714cc167d148906",
+    "meshes/tag36_11_00008.dae": "21cb3bc66bf958152c7d6ed1bbf8a07182fb16d076a8e5e627313f0a0db79a6d",
+    "meshes/tag36_11_00008.png": "2c8d4683e3051b138fec4fb4097dfb548228433afa24110ca7cefcab69214320"
+  },
+  "key_contracts": {
+    "world_name": "course_world",
+    "entity_names": [
+      "npu_drone",
+      "npu_robot",
+      "npu_drone_display"
+    ],
+    "spawn": {
+      "drone": {
+        "name": "npu_drone",
+        "x": "-1.5",
+        "y": "-4.0",
+        "z": "0.32"
+      },
+      "robot": {
+        "name": "npu_robot",
+        "x": "2.5",
+        "y": "-1.5",
+        "z": "0.03"
+      },
+      "display": {
+        "name": "npu_drone_display",
+        "x": "0.0",
+        "y": "0.0",
+        "z": "0.32"
+      }
+    },
+    "ring": {
+      "uri": "model://ring",
+      "name": "ring",
+      "pose": "-1 4.3 0.001 0 0 0"
+    },
+    "camera": {
+      "topic": "/npu/drone/camera/image_raw",
+      "frame_id": "npu_drone/front_cam",
+      "update_rate": "30",
+      "horizontal_fov": "1.5707963",
+      "width": "640",
+      "height": "480",
+      "format": "R8G8B8",
+      "near": "0.05",
+      "far": "50",
+      "presets": {
+        "forward": {
+          "translation": [
+            0.16,
+            0.0,
+            -0.25
+          ],
+          "rpy": [
+            0.0,
+            0.2617994,
+            0.0
+          ]
+        },
+        "down": {
+          "translation": [
+            0.16,
+            0.0,
+            -0.25
+          ],
+          "rpy": [
+            0.0,
+            1.5707963,
+            0.0
+          ]
+        }
+      }
+    },
+    "lidar": {
+      "topic": "/npu/robot/scan",
+      "frame_id": "npu_robot/lidar_link",
+      "update_rate": "10",
+      "samples": "360",
+      "min_angle": "-3.14159265",
+      "max_angle": "3.14159265",
+      "min_range": "0.12",
+      "max_range": "8.0"
+    },
+    "robot_drive": {
+      "left_joint": "left_wheel_joint",
+      "right_joint": "right_wheel_joint",
+      "wheel_separation": "0.1",
+      "wheel_radius": "0.0215",
+      "odom_publish_frequency": "50",
+      "topic": "/model/npu_robot/cmd_vel",
+      "odom_topic": "/model/npu_robot/odometry",
+      "tf_topic": "/model/npu_robot/tf",
+      "frame_id": "npu_robot/odom",
+      "child_frame_id": "npu_robot/base_link"
+    },
+    "public_interfaces": {
+      "drone_cmd_vel": "/npu/drone/cmd_vel",
+      "drone_pose": "/npu/drone/pose",
+      "robot_cmd_vel": "/npu/robot/cmd_vel",
+      "robot_odom": "/npu/robot/odom",
+      "robot_scan": "/npu/robot/scan",
+      "marker_pose": "/npu/marker/pose",
+      "external_drone_pose": "/npu/external/drone_pose"
+    }
+  }
+}

@@ -18,10 +18,16 @@
     <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
 
     <scene>
-      <ambient>0.4 0.4 0.4 1</ambient>
-      <background>0.7 0.7 0.7 1</background>
+      <ambient>0.45 0.47 0.50 1</ambient>
+      <background>0.65 0.75 0.85 1</background>
       <shadows>true</shadows>
     </scene>
+
+    <gui fullscreen="false">
+      <camera name="user_camera">
+        <pose>8 -10 9 0 0.61259059 2.24553727</pose>
+      </camera>
+    </gui>
 
     <light name="sun" type="directional">
       <cast_shadows>true</cast_shadows>
@@ -56,18 +62,37 @@
             </friction>
           </surface>
         </collision>
-        <visual name="visual">
+        <visual name="grass_ground">
           <cast_shadows>false</cast_shadows>
           <geometry>
             <plane>
               <normal>0 0 1</normal>
-              <size>100 100</size>
+              <size>30 30</size>
             </plane>
           </geometry>
           <material>
-            <ambient>0.8 0.8 0.8 1</ambient>
-            <diffuse>0.8 0.8 0.8 1</diffuse>
-            <specular>0.8 0.8 0.8 1</specular>
+            <diffuse>0.8 0.9 0.75 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+            <pbr>
+              <metal>
+                <albedo_map>model://npu_visual_assets/environment/grasspatch/materials/textures/grass_dry.png</albedo_map>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="arena_floor">
+          <pose>0 0 0.001 0 0 0</pose>
+          <cast_shadows>false</cast_shadows>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>12 12</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.52 0.51 0.48 1</ambient>
+            <diffuse>0.62 0.60 0.55 1</diffuse>
+            <specular>0.08 0.08 0.08 1</specular>
           </material>
         </visual>
       </link>
@@ -92,7 +117,9 @@
             </box>
           </geometry>
           <material>
-            <diffuse>0.65 0.16 0.16 1</diffuse>
+            <ambient>0.48 0.44 0.37 1</ambient>
+            <diffuse>0.62 0.57 0.48 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
           </material>
         </visual>
       </link>
@@ -112,7 +139,9 @@
             </box>
           </geometry>
           <material>
-            <diffuse>0.65 0.16 0.16 1</diffuse>
+            <ambient>0.48 0.44 0.37 1</ambient>
+            <diffuse>0.62 0.57 0.48 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
           </material>
         </visual>
       </link>
@@ -132,7 +161,9 @@
             </box>
           </geometry>
           <material>
-            <diffuse>0.65 0.16 0.16 1</diffuse>
+            <ambient>0.48 0.44 0.37 1</ambient>
+            <diffuse>0.62 0.57 0.48 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
           </material>
         </visual>
       </link>
@@ -152,7 +183,9 @@
             </box>
           </geometry>
           <material>
-            <diffuse>0.65 0.16 0.16 1</diffuse>
+            <ambient>0.48 0.44 0.37 1</ambient>
+            <diffuse>0.62 0.57 0.48 1</diffuse>
+            <specular>0.12 0.12 0.12 1</specular>
           </material>
         </visual>
       </link>
@@ -186,7 +219,9 @@
             </cylinder>
           </geometry>
           <material>
-            <diffuse>0.1 0.2 0.8 1</diffuse>
+            <ambient>0.22 0.30 0.33 1</ambient>
+            <diffuse>0.32 0.42 0.46 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
           </material>
         </visual>
       </link>
@@ -212,7 +247,9 @@
             </cylinder>
           </geometry>
           <material>
-            <diffuse>0.1 0.2 0.8 1</diffuse>
+            <ambient>0.22 0.30 0.33 1</ambient>
+            <diffuse>0.32 0.42 0.46 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
           </material>
         </visual>
       </link>
@@ -238,8 +275,81 @@
             </cylinder>
           </geometry>
           <material>
-            <diffuse>0.1 0.2 0.8 1</diffuse>
+            <ambient>0.22 0.30 0.33 1</ambient>
+            <diffuse>0.32 0.42 0.46 1</diffuse>
+            <specular>0.18 0.18 0.18 1</specular>
           </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Lightweight campus decorations, all outside the functional arena. -->
+    <model name="decor_tree_1">
+      <static>true</static>
+      <pose>-9 8 0 0 0 0</pose>
+      <link name="link">
+        <visual name="branch">
+          <geometry><mesh><uri>model://npu_visual_assets/environment/oak_tree/meshes/oak_tree.dae</uri><submesh><name>Branch</name></submesh></mesh></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <double_sided>true</double_sided>
+            <ambient>0.65 0.75 0.45 1</ambient>
+            <diffuse>0.8 0.9 0.6 1</diffuse>
+            <pbr><metal><albedo_map>model://npu_visual_assets/environment/oak_tree/materials/textures/branch_diffuse.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+        <visual name="bark">
+          <geometry><mesh><uri>model://npu_visual_assets/environment/oak_tree/meshes/oak_tree.dae</uri><submesh><name>Bark</name></submesh></mesh></geometry>
+          <material>
+            <ambient>0.65 0.58 0.48 1</ambient>
+            <diffuse>0.85 0.78 0.66 1</diffuse>
+            <pbr><metal><albedo_map>model://npu_visual_assets/environment/oak_tree/materials/textures/bark_diffuse.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="decor_tree_2">
+      <static>true</static>
+      <pose>9 8 0 0 0 0.7</pose>
+      <link name="link">
+        <visual name="branch">
+          <geometry><mesh><uri>model://npu_visual_assets/environment/oak_tree/meshes/oak_tree.dae</uri><submesh><name>Branch</name></submesh></mesh></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <double_sided>true</double_sided>
+            <ambient>0.65 0.75 0.45 1</ambient>
+            <diffuse>0.8 0.9 0.6 1</diffuse>
+            <pbr><metal><albedo_map>model://npu_visual_assets/environment/oak_tree/materials/textures/branch_diffuse.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+        <visual name="bark">
+          <geometry><mesh><uri>model://npu_visual_assets/environment/oak_tree/meshes/oak_tree.dae</uri><submesh><name>Bark</name></submesh></mesh></geometry>
+          <material>
+            <ambient>0.65 0.58 0.48 1</ambient>
+            <diffuse>0.85 0.78 0.66 1</diffuse>
+            <pbr><metal><albedo_map>model://npu_visual_assets/environment/oak_tree/materials/textures/bark_diffuse.png</albedo_map></metal></pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="decor_bench_1">
+      <static>true</static>
+      <pose>0 8 0 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><mesh><uri>model://npu_visual_assets/environment/bench/meshes/FoodCourtBenchShort.obj</uri></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+
+    <model name="decor_bench_2">
+      <static>true</static>
+      <pose>0 -8 0 0 0 3.14159265</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><mesh><uri>model://npu_visual_assets/environment/bench/meshes/FoodCourtBenchShort.obj</uri></mesh></geometry>
         </visual>
       </link>
     </model>

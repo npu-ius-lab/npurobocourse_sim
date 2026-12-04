@@ -7,6 +7,7 @@ from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus
 from geometry_msgs.msg import PoseStamped, Twist
 
 from npu_tracker.tag_tracker_logic import TagTracker, TagTrackerConfig
+from npu_tracker.shutdown import spin_until_sigint
 
 
 def _yaw_from_quaternion(q) -> float:
@@ -146,9 +147,7 @@ def main(args=None):
     rclpy.init(args=args)
     node = TagTrackerNode()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_sigint(node)
     finally:
         try:
             node.destroy_node()

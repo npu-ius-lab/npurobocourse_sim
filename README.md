@@ -32,6 +32,18 @@ rosdep install --from-paths src --ignore-src -r -y
 sudo apt install python3-gz-transport13 python3-gz-msgs10
 ```
 
+## 视觉模型资源
+
+场景、无人机和无人车使用的第三方网格、材质与纹理已随项目保存在 `src/npu_sim_description/models/npu_visual_assets/`。**正常构建和 launch 不需要访问 Gazebo Fuel，也不需要额外的模型下载步骤。**
+
+资源来源、固定版本、许可证和导入边界见该目录的 `README.md`；机器可读文件清单、SHA-256 和修改说明见 `assets.json`，许可证原文位于 `licenses/`。当前清单总量为 5,253,730 bytes（约 5.010 MiB），低于 50 MiB。
+
+更换或新增视觉资源时，必须同步更新文件清单、哈希和许可证，并保持运行时 URI 为本地 `model://npu_visual_assets/...` 形式。可运行以下校验：
+
+```bash
+/usr/bin/python3 -m pytest -q src/npu_sim_description/test/test_visual_assets.py
+```
+
 ## 构建
 
 ```bash

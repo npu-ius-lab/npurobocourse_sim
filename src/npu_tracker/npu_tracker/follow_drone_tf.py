@@ -14,6 +14,7 @@ import tf2_geometry_msgs  # noqa: F401  registers PoseStamped tf2 support
 
 from npu_tracker.follow_logic import DirectFollower, FollowConfig
 from npu_tracker.mission_logic import _clamp
+from npu_tracker.shutdown import spin_until_sigint
 
 
 class FollowDroneTfNode(Node):
@@ -179,9 +180,7 @@ def main(args=None):
     rclpy.init(args=args, signal_handler_options=SignalHandlerOptions.NO)
     node = FollowDroneTfNode()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_sigint(node)
     finally:
         try:
             node._cmd_pub.publish(Twist())

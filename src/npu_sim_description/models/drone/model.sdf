@@ -40,15 +40,24 @@
           </box>
         </geometry>
       </collision>
-      <visual name="visual">
+      <visual name="hull">
+        <geometry>
+          <mesh>
+            <uri>model://npu_visual_assets/drone/hull.dae</uri>
+            <scale>2.0 1.55 0.7</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="nose_marker">
+        <pose>0.125 0 0.035 0 0 0</pose>
         <geometry>
           <box>
-            <size>0.25 0.25 0.05</size>
+            <size>0.045 0.065 0.012</size>
           </box>
         </geometry>
         <material>
-          <ambient>0.1 0.1 0.1 1</ambient>
-          <diffuse>0.1 0.1 0.1 1</diffuse>
+          <ambient>0.85 0.25 0.04 1</ambient>
+          <diffuse>0.95 0.35 0.05 1</diffuse>
         </material>
       </visual>
       <sensor name="imu" type="imu">
@@ -100,17 +109,14 @@
           </cylinder>
         </geometry>
       </collision>
-      <visual name="visual">
+      <visual name="propeller_fl">
+        <pose>0 0 -0.033507 0 0 0</pose>
         <geometry>
-          <cylinder>
-            <radius>0.14</radius>
-            <length>0.005</length>
-          </cylinder>
+          <mesh>
+            <uri>model://npu_visual_assets/drone/propeller_fl.dae</uri>
+            <scale>1.84 1.84 1.84</scale>
+          </mesh>
         </geometry>
-        <material>
-          <ambient>0.3 0.3 0.3 0.7</ambient>
-          <diffuse>0.3 0.3 0.3 0.7</diffuse>
-        </material>
       </visual>
     </link>
 
@@ -135,17 +141,14 @@
           </cylinder>
         </geometry>
       </collision>
-      <visual name="visual">
+      <visual name="propeller_rr">
+        <pose>0 0 -0.033507 0 0 0</pose>
         <geometry>
-          <cylinder>
-            <radius>0.14</radius>
-            <length>0.005</length>
-          </cylinder>
+          <mesh>
+            <uri>model://npu_visual_assets/drone/propeller_rr.dae</uri>
+            <scale>1.84 1.84 1.84</scale>
+          </mesh>
         </geometry>
-        <material>
-          <ambient>0.3 0.3 0.3 0.7</ambient>
-          <diffuse>0.3 0.3 0.3 0.7</diffuse>
-        </material>
       </visual>
     </link>
 
@@ -170,17 +173,14 @@
           </cylinder>
         </geometry>
       </collision>
-      <visual name="visual">
+      <visual name="propeller_fr">
+        <pose>0 0 -0.033507 0 0 0</pose>
         <geometry>
-          <cylinder>
-            <radius>0.14</radius>
-            <length>0.005</length>
-          </cylinder>
+          <mesh>
+            <uri>model://npu_visual_assets/drone/propeller_fr.dae</uri>
+            <scale>1.84 1.84 1.84</scale>
+          </mesh>
         </geometry>
-        <material>
-          <ambient>0.3 0.3 0.3 0.7</ambient>
-          <diffuse>0.3 0.3 0.3 0.7</diffuse>
-        </material>
       </visual>
     </link>
 
@@ -205,17 +205,14 @@
           </cylinder>
         </geometry>
       </collision>
-      <visual name="visual">
+      <visual name="propeller_rl">
+        <pose>0 0 -0.033507 0 0 0</pose>
         <geometry>
-          <cylinder>
-            <radius>0.14</radius>
-            <length>0.005</length>
-          </cylinder>
+          <mesh>
+            <uri>model://npu_visual_assets/drone/propeller_rl.dae</uri>
+            <scale>1.84 1.84 1.84</scale>
+          </mesh>
         </geometry>
-        <material>
-          <ambient>0.3 0.3 0.3 0.7</ambient>
-          <diffuse>0.3 0.3 0.3 0.7</diffuse>
-        </material>
       </visual>
     </link>
 
@@ -240,15 +237,19 @@
           </box>
         </geometry>
       </collision>
-      <visual name="visual">
+      <visual name="u_skid">
+        <pose>0 0 0.175 0 0 0</pose>
         <geometry>
-          <box>
-            <size>0.02 0.20 0.30</size>
-          </box>
+          <mesh>
+            <uri>model://npu_visual_assets/drone/u_skid.stl</uri>
+          </mesh>
         </geometry>
         <material>
-          <ambient>0.2 0.2 0.2 1</ambient>
-          <diffuse>0.2 0.2 0.2 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://npu_visual_assets/drone/u_skid_dark.png</albedo_map>
+            </metal>
+          </pbr>
         </material>
       </visual>
     </link>
@@ -273,15 +274,19 @@
           </box>
         </geometry>
       </collision>
-      <visual name="visual">
+      <visual name="u_skid">
+        <pose>0 0 0.175 0 0 0</pose>
         <geometry>
-          <box>
-            <size>0.02 0.20 0.30</size>
-          </box>
+          <mesh>
+            <uri>model://npu_visual_assets/drone/u_skid.stl</uri>
+          </mesh>
         </geometry>
         <material>
-          <ambient>0.2 0.2 0.2 1</ambient>
-          <diffuse>0.2 0.2 0.2 1</diffuse>
+          <pbr>
+            <metal>
+              <albedo_map>model://npu_visual_assets/drone/u_skid_dark.png</albedo_map>
+            </metal>
+          </pbr>
         </material>
       </visual>
     </link>

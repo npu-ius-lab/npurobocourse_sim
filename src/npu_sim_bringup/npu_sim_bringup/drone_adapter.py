@@ -8,6 +8,7 @@ from nav_msgs.msg import Odometry
 from std_msgs.msg import Bool
 
 from npu_sim_bringup.command_gate import CommandGate, CommandLimits
+from npu_sim_bringup.shutdown import spin_until_sigint
 
 
 class DroneAdapter(Node):
@@ -132,9 +133,7 @@ def main(args=None):
     rclpy.init(args=args)
     node = DroneAdapter()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_sigint(node)
     finally:
         try:
             node.destroy_node()

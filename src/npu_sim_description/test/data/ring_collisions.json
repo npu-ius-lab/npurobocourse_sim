@@ -1,0 +1,12 @@
+{
+  "collisions": [
+    "<collision name=\"segment_0\">\n        <pose>0.490000 0 1.000000 0 -1.570796 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n      ",
+    "<collision name=\"segment_1\">\n        <pose>0.346482 0 1.346482 0 -2.356194 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n      ",
+    "<collision name=\"segment_2\">\n        <pose>0.000000 0 1.490000 0 -3.141593 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n      ",
+    "<collision name=\"segment_3\">\n        <pose>-0.346482 0 1.346482 0 -3.926991 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n      ",
+    "<collision name=\"segment_4\">\n        <pose>-0.490000 0 1.000000 0 -4.712389 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n      ",
+    "<collision name=\"segment_5\">\n        <pose>-0.346482 0 0.653518 0 -5.497787 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n      ",
+    "<collision name=\"segment_6\">\n        <pose>-0.000000 0 0.510000 0 -6.283185 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n      ",
+    "<collision name=\"segment_7\">\n        <pose>0.346482 0 0.653518 0 -7.068583 0</pose>\n        <geometry>\n          <box>\n            <size>0.4050 0.1400 0.1400</size>\n          </box>\n        </geometry>\n      </collision>\n    "
+  ]
+}

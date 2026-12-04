@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "total_payload_bytes": 5253730,
+  "assets": [
+    {
+      "id": "openrobotics_parrot_bebop_2_v3",
+      "purpose": "drone",
+      "source_type": "fuel",
+      "source_url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Parrot%20Bebop%202",
+      "owner": "OpenRobotics",
+      "model_or_package": "Parrot Bebop 2",
+      "version": "3",
+      "license": "CC0-1.0",
+      "license_file": "licenses/CC0-1.0.txt",
+      "files": [
+        "drone/hull.dae",
+        "drone/propeller_fl.dae",
+        "drone/propeller_fr.dae",
+        "drone/propeller_rl.dae",
+        "drone/propeller_rr.dae",
+        "licenses/CC0-1.0.txt"
+      ],
+      "modifications": [
+        "仅复制五个视觉 DAE；未导入 donor SDF、碰撞、惯性、插件或缩略图。"
+      ],
+      "sha256": {
+        "drone/hull.dae": "5d64b4908647a8c60e63c329504d33b1ea281fc489d533502a83c19ccfa6e548",
+        "drone/propeller_fl.dae": "ac5c8b32571b2106a64144328c474aa0d3bf35805d229f837247c214385fb6dd",
+        "drone/propeller_fr.dae": "794d499b57370493ef2bdf3d95943f9e3be5d2fadc3a2ac0ab3aad75be89c8ab",
+        "drone/propeller_rl.dae": "d1a4aabd61919a038a33633725083d65bbddbdadb125ce379e88be5fba2c7d1e",
+        "drone/propeller_rr.dae": "85c33f4a74d39f22a79b9d4a168c6db87961f1c719b238a343a13e63072f18d0",
+        "licenses/CC0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      }
+    },
+    {
+      "id": "nav2_minimal_tb3_sim_1_0_1",
+      "purpose": "robot",
+      "source_type": "local_package",
+      "source_url": "https://index.ros.org/p/nav2_minimal_tb3_sim/",
+      "owner": "nav2_minimal_tb3_sim maintainers",
+      "model_or_package": "nav2_minimal_tb3_sim",
+      "version": "1.0.1",
+      "license": "Apache-2.0",
+      "license_file": "licenses/Apache-2.0.txt",
+      "files": [
+        "robot/waffle_base.dae",
+        "robot/tire.dae",
+        "robot/lds.dae",
+        "licenses/Apache-2.0.txt",
+        "licenses/nav2_minimal_tb3_sim-copyright.txt"
+      ],
+      "modifications": [
+        "底盘 DAE 移除相机、灯光和辅助 Cube 节点，补齐材质绑定并改为蓝灰 0.16 0.24 0.30。",
+        "LDS 和轮胎 DAE 补齐材质绑定，分别改为近黑 0.03 0.035 0.04 和深灰 0.04 0.045 0.05。",
+        "未导入 donor SDF、URDF、传感器或插件；未改变顶点、索引、节点矩阵或视觉缩放。"
+      ],
+      "sha256": {
+        "robot/waffle_base.dae": "9a64dd95d52a263a01f3a3e301d121c0ed557cb7744fdb6a7aa9e6a6c253d8af",
+        "robot/tire.dae": "1ee6e8239442acced66875f794db99a1902e60e7f2faf3f33dc234d3b01928ce",
+        "robot/lds.dae": "fa0e072bcb5875b171fce29e21b237548f4d20c8e4439b4e792106a1667b58db",
+        "licenses/Apache-2.0.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "licenses/nav2_minimal_tb3_sim-copyright.txt": "15ec56e6e6da9eafd1a4746fc6418f932117986424605ea75a36d9ad1de66c29"
+      }
+    },
+    {
+      "id": "hexarotor_grasspatch_v1",
+      "purpose": "environment",
+      "source_type": "fuel",
+      "source_url": "https://fuel.gazebosim.org/1.0/hexarotor/models/grasspatch",
+      "owner": "hexarotor",
+      "model_or_package": "grasspatch",
+      "version": "1",
+      "license": "CC-BY-4.0",
+      "license_file": "licenses/CC-BY-4.0.txt",
+      "files": [
+        "environment/grasspatch/materials/scripts/grass.material",
+        "environment/grasspatch/materials/textures/grass_dry.png",
+        "licenses/CC-BY-4.0.txt"
+      ],
+      "modifications": [
+        "仅复制草地材质和纹理；未导入 donor 平面碰撞、摩擦或缩略图。"
+      ],
+      "sha256": {
+        "environment/grasspatch/materials/scripts/grass.material": "36352cbeb5b00ad195292bbe46642c70930583633479116239aaa0ab2595a6a0",
+        "environment/grasspatch/materials/textures/grass_dry.png": "8b82250dcd13860a468418116f941bccc49b6e5edd05be5fc85258407d3ad983",
+        "licenses/CC-BY-4.0.txt": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+      }
+    },
+    {
+      "id": "openrobotics_oak_tree_v7",
+      "purpose": "environment",
+      "source_type": "fuel",
+      "source_url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/Oak%20tree",
+      "owner": "OpenRobotics",
+      "model_or_package": "Oak tree",
+      "version": "7",
+      "license": "CC0-1.0",
+      "license_file": "licenses/CC0-1.0.txt",
+      "files": [
+        "environment/oak_tree/materials/scripts/caster_fp.glsl",
+        "environment/oak_tree/materials/scripts/caster_vp.glsl",
+        "environment/oak_tree/materials/scripts/oak_tree.material",
+        "environment/oak_tree/materials/textures/bark_diffuse.png",
+        "environment/oak_tree/materials/textures/branch_diffuse.png",
+        "environment/oak_tree/meshes/oak_tree.dae",
+        "licenses/CC0-1.0.txt"
+      ],
+      "modifications": [
+        "仅复制视觉网格、材质、纹理和阴影 shader；未导入 donor 碰撞或缩略图。"
+      ],
+      "sha256": {
+        "environment/oak_tree/materials/scripts/caster_fp.glsl": "86818f35f5b6b7e99fa4dd276c6b1090fae157a7b95d199f877b43a5bb1a394f",
+        "environment/oak_tree/materials/scripts/caster_vp.glsl": "119c5595ca1a9fd61e0229f518f7b4da1dc165185668be5b3a3cacfd212ffaf0",
+        "environment/oak_tree/materials/scripts/oak_tree.material": "da1045a12bc2e1f889eb855116c13e514a3b1ec8d780d94bf76ccf1a29defb7a",
+        "environment/oak_tree/materials/textures/bark_diffuse.png": "35b52144a8c5522df4e97a9a2125231699ad143f6f7273815a47a5064660f794",
+        "environment/oak_tree/materials/textures/branch_diffuse.png": "f378bfa2f09f309ac79729afc0a4b6b482e5caa47ac6d982cadf1ebea880d872",
+        "environment/oak_tree/meshes/oak_tree.dae": "b3edcfcf4875d2898103ee841ae6530d251730548c0575de8334d4e96d19bd27",
+        "licenses/CC0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      }
+    },
+    {
+      "id": "openrobotics_foodcourtbenchshort_v2",
+      "purpose": "environment",
+      "source_type": "fuel",
+      "source_url": "https://fuel.gazebosim.org/1.0/OpenRobotics/models/FoodCourtBenchShort",
+      "owner": "OpenRobotics",
+      "model_or_package": "FoodCourtBenchShort",
+      "version": "2",
+      "license": "CC0-1.0",
+      "license_file": "licenses/CC0-1.0.txt",
+      "files": [
+        "environment/bench/meshes/FoodCourtBenchShort.obj",
+        "environment/bench/meshes/FoodCourtBenchShort.mtl",
+        "environment/bench/meshes/FoodCourtBenchShort_Diffuse.png",
+        "licenses/CC0-1.0.txt"
+      ],
+      "modifications": [
+        "仅复制视觉 OBJ、MTL 和实际引用的 diffuse 纹理；未导入碰撞网格、未使用 PBR 纹理或缩略图。"
+      ],
+      "sha256": {
+        "environment/bench/meshes/FoodCourtBenchShort.obj": "aeb443883b1b9139d2cc5f811edbbbd5166384625fd03644fa9767a276d5a69d",
+        "environment/bench/meshes/FoodCourtBenchShort.mtl": "44e41d492f11f2dbe7f7ef192c1cd3b599b04f64f8dfa7dcda8e9cac4577b5da",
+        "environment/bench/meshes/FoodCourtBenchShort_Diffuse.png": "9d4d82a305d1872f187035fc0c2fbfcbbec22e5ffbfdc5a78c9b587d75981964",
+        "licenses/CC0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      }
+    },
+    {
+      "id": "npu_torus_obj_v1",
+      "purpose": "environment",
+      "source_type": "generated",
+      "source_url": "https://github.com/npu-ius-lab/npurobocourse_sim_ros2",
+      "owner": "NPU IUS Lab",
+      "model_or_package": "procedural OBJ",
+      "version": "1",
+      "license": "CC0-1.0",
+      "license_file": "licenses/CC0-1.0.txt",
+      "files": [
+        "environment/torus.obj",
+        "environment/torus.stl",
+        "environment/torus_orange.png",
+        "licenses/CC0-1.0.txt"
+      ],
+      "modifications": [
+        "程序生成 64×16 torus 及 1×1 橙色纹理，主半径 0.49 m、管径半径 0.07 m，生成器版本 1。"
+      ],
+      "sha256": {
+        "environment/torus.obj": "f7aff1e161351d65e6769fcd2206e0865b3fbd26ee068e683ba1134e5df0c022",
+        "environment/torus.stl": "056b3c1a0b7b03af00f29c8f173d4f9c81a6c88552407eb839e620b6b63d40ae",
+        "environment/torus_orange.png": "d459abc5e5c4a61906c79f9310a4d50ee637f9877728a94b691b06dae8ace93a",
+        "licenses/CC0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      }
+    },
+    {
+      "id": "npu_u_skid_obj_v1",
+      "purpose": "drone",
+      "source_type": "generated",
+      "source_url": "https://github.com/npu-ius-lab/npurobocourse_sim_ros2",
+      "owner": "NPU IUS Lab",
+      "model_or_package": "procedural OBJ",
+      "version": "1",
+      "license": "CC0-1.0",
+      "license_file": "licenses/CC0-1.0.txt",
+      "files": [
+        "drone/u_skid.obj",
+        "drone/u_skid.stl",
+        "drone/u_skid_dark.png",
+        "licenses/CC0-1.0.txt"
+      ],
+      "modifications": [
+        "程序生成前后共用 U 形细管滑橇及 1×1 深灰纹理，管半径 0.005 m，生成器版本 1。"
+      ],
+      "sha256": {
+        "drone/u_skid.obj": "b715676b3660f4cb86bb222786ae7ff8f40a6d456896c9ad713d5a45e1950b93",
+        "drone/u_skid.stl": "d1da26b2f47fff343b00d978901f0c42bebefd01b374aff9620d1a140e4e4929",
+        "drone/u_skid_dark.png": "17bc2a42e26e662d7e921fe3db9e5d495879d192e11fb8c265745ff7c2f1a7f7",
+        "licenses/CC0-1.0.txt": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+      }
+    }
+  ]
+}

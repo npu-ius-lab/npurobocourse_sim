@@ -167,6 +167,73 @@ def test_marker_model_and_texture_exist():
     assert os.path.isfile(png)
 
 
+def test_course_visual_decorations_are_lightweight_and_outside_arena():
+    root = _parse(os.path.join(WORLDS_DIR, 'course_world.sdf'))
+    world = root.find('world')
+    models = {m.get('name'): m for m in world.findall('model')}
+    trees = [m for name, m in models.items() if name.startswith('decor_tree_')]
+    benches = [m for name, m in models.items() if name.startswith('decor_bench_')]
+    assert len(trees) == 2
+    assert len(benches) == 2
+    assert len(world.findall('light')) == 1
+    gui_pose_text = world.findtext('gui/camera/pose')
+    assert gui_pose_text is not None
+    gui_pose = [float(value) for value in gui_pose_text.split()]
+    assert len(gui_pose) == 6
+    assert gui_pose[3] == 0.0, 'default GUI camera must not be rolled upside down'
+    assert 'grasspatch' in world.findtext(
+        "model[@name='ground_plane']/link/visual[@name='grass_ground']/material/pbr/metal/albedo_map")
+    assert world.findtext(
+        "model[@name='ground_plane']/link/visual[@name='arena_floor']/pose") == '0 0 0.001 0 0 0'
+    for model in trees + benches:
+        assert model.findtext('static') == 'true'
+        assert not model.findall('.//collision')
+        pose = [float(v) for v in model.findtext('pose').split()]
+        assert abs(pose[0]) > 6.0 or abs(pose[1]) > 6.0
+        for uri in model.findall('.//uri'):
+            assert uri.text.startswith('model://npu_visual_assets/')
+
+
+def test_drone_visual_assets_are_mapped_to_existing_links():
+    root = _parse(os.path.join(MODELS_DIR, 'drone', 'model.sdf'))
+    model = root.find('model')
+    hull = model.find("link[@name='base_link']/visual[@name='hull']/geometry/mesh")
+    assert hull.findtext('uri') == 'model://npu_visual_assets/drone/hull.dae'
+    assert hull.findtext('scale') == '2.0 1.55 0.7'
+    assert model.find("link[@name='base_link']/visual[@name='nose_marker']") is not None
+    for index, side in enumerate(('fl', 'rr', 'fr', 'rl')):
+        visual = model.find(f"link[@name='rotor_{index}']/visual[@name='propeller_{side}']")
+        assert visual is not None
+        assert visual.findtext('pose') == '0 0 -0.033507 0 0 0'
+        assert visual.findtext('geometry/mesh/scale') == '1.84 1.84 1.84'
+        assert visual.findtext('geometry/mesh/uri') == \
+            f'model://npu_visual_assets/drone/propeller_{side}.dae'
+
+    display = _parse(os.path.join(MODELS_DIR, 'drone_display', 'model.sdf'))
+    assert display.find("model/link/visual[@name='hull']/geometry/mesh/uri").text == \
+        'model://npu_visual_assets/drone/hull.dae'
+    assert display.find("model/link/visual[@name='hull']/geometry/mesh/scale").text == \
+        '2.0 1.55 0.7'
+    propellers = [v for v in display.findall('model/link/visual')
+                  if v.get('name', '').startswith('propeller_')]
+    assert len(propellers) == 4
+
+
+def test_robot_visual_assets_fit_functional_frames():
+    root = _parse(os.path.join(MODELS_DIR, 'robot', 'model.sdf'))
+    chassis = root.find("model/link[@name='base_link']/visual[@name='waffle_chassis']/geometry/mesh")
+    assert chassis.findtext('uri') == 'model://npu_visual_assets/robot/waffle_base.dae'
+    assert chassis.findtext('scale') == '0.000377358 0.000377358 0.000377358'
+    for name in ('left_wheel_link', 'right_wheel_link'):
+        tire = root.find(f"model/link[@name='{name}']/visual[@name='tire']")
+        assert tire.findtext('pose') == '0 0 0 1.5707963 0 0'
+        assert tire.findtext('geometry/mesh/scale') == \
+            '0.000654345 0.000439207 0.000654345'
+    housing = root.find("model/link[@name='lidar_link']/visual[@name='lds_housing']")
+    assert housing.findtext('pose') == '0 0 -0.012 0 0 0'
+    assert housing.findtext('geometry/mesh/scale') == '0.0009 0.0009 0.0009'
+
+
 @pytest.mark.parametrize('name', ['ring', 'robot', 'marker', 'drone', 'drone_display'])
 def test_model_config_exists(name):
     path = os.path.join(MODELS_DIR, name, 'model.config')

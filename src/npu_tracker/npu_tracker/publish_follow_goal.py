@@ -17,6 +17,7 @@ from npu_tracker.follow_goal_logic import (
     GoalReplacer,
     project_target,
 )
+from npu_tracker.shutdown import spin_until_sigint
 
 
 IDLE = 'IDLE'
@@ -327,9 +328,7 @@ def main(args=None):
     rclpy.init(args=args)
     node = PublishFollowGoalNode()
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
+        spin_until_sigint(node)
     finally:
         try:
             node.destroy_node()

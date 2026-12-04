@@ -25,6 +25,7 @@ SPAWN_WORLD = """<?xml version="1.0"?>
     <include><uri>model://robot</uri><pose>2.5 -1.5 0.03 0 0 0</pose></include>
     <include><uri>model://drone</uri><pose>-1.5 -4.0 0.32 0 0 0</pose></include>
     <include><uri>model://ring</uri><pose>-1 4.3 0.001 0 0 0</pose></include>
+    <include><uri>model://drone_display</uri><pose>0 0 0.32 0 0 0</pose></include>
   </world>
 </sdf>
 """
@@ -37,7 +38,8 @@ def test_models_spawn_in_gazebo_harmonic():
     with tempfile.TemporaryDirectory() as tmp:
         resource_root = os.path.join(tmp, 'models')
         os.makedirs(resource_root)
-        for name in ['ring', 'robot', 'marker', 'drone']:
+        for name in ['ring', 'robot', 'marker', 'drone', 'drone_display',
+                     'npu_visual_assets']:
             shutil.copytree(os.path.join(MODELS_DIR, name),
                             os.path.join(resource_root, name))
 
@@ -72,7 +74,7 @@ def test_models_spawn_in_gazebo_harmonic():
         try:
             deadline = time.time() + 120
             found = {}
-            for name in ['npu_robot', 'npu_drone', 'ring']:
+            for name in ['npu_robot', 'npu_drone', 'npu_drone_display', 'ring']:
                 while time.time() < deadline:
                     query = subprocess.run(
                         [GZ, 'model', '-m', name, '--pose'],
@@ -81,7 +83,7 @@ def test_models_spawn_in_gazebo_harmonic():
                         found[name] = True
                         break
                     time.sleep(2)
-            missing = {'npu_robot', 'npu_drone', 'ring'} - set(found)
+            missing = {'npu_robot', 'npu_drone', 'npu_drone_display', 'ring'} - set(found)
             assert not missing, f'models not found in running sim: {missing}'
         finally:
             server.terminate()
